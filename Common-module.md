@@ -1,8 +1,9 @@
 # Functions
-Name|Decription|Arguments|Used registers
-----|----------|---------|--------------
-tgbl_initVGA|Set VGA 80x25 text mode||AX
-tgbl_shutdown|Shutdown||
+Name|Decription|Arguments|Used registers|Note
+----|----------|---------|--------------|----
+tgbl_initVGA|Set VGA 80x25 text mode||AX|
+tgbl_fillScreenArea|Fill screen area with char|AL=char, AH=color, DI=VRAM offset, DH=height, DL=width|AX, CX, DX, DI|Can be called with a macro tgblm_fillScreenArea
+tgbl_shutdown|Shutdown|||
 
 # Macros
 Name|Decription|Arguments|Used registers
