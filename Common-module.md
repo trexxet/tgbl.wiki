@@ -2,37 +2,18 @@
 
 ## Functions
 
-### tgbl_initVGA
-Set VGA 80x25 text mode  
-Spoils AX
-
-### tgbl_shutdown
-Shutdown
+Name|Decription|Arguments|Used registers
+----|----------|---------|--------------
+tgbl_initVGA|Set VGA 80x25 text mode||AX
+tgbl_shutdown|Shutdown||
 
 ## Macros
 
-### tgblm_fillScreen
-Fill screen with char 
-Args: char, color  
-Spoils: AX, DI
-
-### tgblm_clearScreen
-Clear screen  
-Spoils: AX, DI
-
-### tgblm_fillScreenArea
-Fill screen area with char  
-Args: char, color, upper row, left column, height, width  
-Spoils: AX, CX, DX, DI
-
-### tgblm_clearScreenArea
-Clear screen area  
-Args: upper row, left column, height, width  
-Spoils: AX, CX, DX, DI
-
-### tgblm_hideCursor
-Hide cursor  
-Spoils: AH, CH
-
-### tgblm_softReboot
-Soft reboot
+Name|Decription|Arguments|Used registers
+----|----------|---------|--------------
+tgblm_fillScreen|Fill screen with char|char, color|AX, DI
+tgblm_clearScreen|Clear screen||AX, DI
+tgblm_fillScreenArea|Fill screen area with char|char, color, upper row, left column, height, width|AX, CX, DX, DI
+tgblm_clearScreenArea|Clear screen area|upper row, left column, height, width|AX, CX, DX, DI
+tgblm_hideCursor|Hide cursor||AH, CH
+tgblm_softReboot|Soft reboot||
