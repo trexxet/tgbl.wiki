@@ -8,7 +8,7 @@ tgbl_keyboardHandler|Keyboard handler|AH, BX
 Name|Decription|Arguments
 ----|----------|---------
 tgblm_initKey|Set keystroke handler|key, handler
-tgblm_deinitKey|lear keystroke handler|key
+tgblm_deinitKey|Clear keystroke handler|key
 
 # Constants
 tgbl_kbd_table = 0x6b52 - Keystroke handlers table pointer (0x7c00 - 4096 bytes stack - 2 * 0x87)
