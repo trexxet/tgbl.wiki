@@ -13,35 +13,59 @@ Now you are ready to create your first program being runned without any operatin
 ### Including TGBL
 At first, BIOS searches for a bootable device which has bootloader. Bootloader loads specified number of sectors to RAM and runs them. TGBL has its own bootloader and uses 2 sectors: 1 for bootloader and 1 for library. So, you have to specify the number of sectors your code will use. A Hello World will use only one sector, so you write
 
-```
+```nasm
 %define NUM_OF_USER_SECTORS 1
 ```
 
 Now you must set TGBL modules you're going to use:
 
-```
+```nasm
 %define INCLUDE_COMMON
 %define INCLUDE_TEXT
 %define INCLUDE_KEYBOARD
+%define INCLUDE_TIME
 ```
-At the moment of writing this guide there are 6 modules:
-* Common - common definitions, such as screen size, colors, shutdown function etc.
-* Graphics - routines for drawing lines and borders
-* Text - routines for adding, printing and converting strings
-* Time - timer realization & sleep macro
-* Keyboard - keyboard handling routines
-* Pictures - macros for drawing ASCII pictures created with [APET](https://github.com/trexxet/tgbl/tree/master/apet)
+At the moment of writing this guide there are 6 user-purposed modules:
+* [Common](https://github.com/trexxet/tgbl/wiki/Common-module) - common definitions, such as screen size, colors, shutdown function etc.
+* [Graphics](https://github.com/trexxet/tgbl/wiki/Graphics-module) - routines for drawing lines and borders
+* [Text](https://github.com/trexxet/tgbl/wiki/Text-module) - routines for adding, printing and converting strings
+* [Time](https://github.com/trexxet/tgbl/wiki/Time-module) - timer realization & sleep macro
+* [Keyboard](https://github.com/trexxet/tgbl/wiki/Keyboard-module) - keyboard handling routines
+* [Pictures](https://github.com/trexxet/tgbl/wiki/Pictures-module) - macros for drawing ASCII pictures created with [APET](https://github.com/trexxet/tgbl/tree/master/apet)
 
 After that you include main TGBL module:
-```
+```nasm
 %include "tgbl_main.asm"
 ```
 And then you start your program:
-```
+```nasm
 tgblm_start main
 ```
 Note that TGBL functions have prefix `tgbl_` and TGBL macros have prefix `tgblm_`. `tgblm_start main` includes bootloader and modules and transfers control to label `main` in your code.
 
 ### Time to do something
 
-Now you 
+Now let's write `main` label:
+```nasm
+main:
+    ; Initialization
+    call tgbl_initVGA ; Initialize 80x25 text mode
+    tgblm_hideCursor  ; Literally hides cursor
+    call initKeys
+    
+    ; Print "Hello World!"
+    call printText
+    
+    ; Main program loop
+    .mainLoop:
+        call tgbl_keyboardHandler ; Checks if any key has been pressed
+        tgblm_sleep 10            ; Sleep a bit before next loop iteration
+        jmp .mainLoop
+    
+    hlt
+```
+There are two user-defined functions: `initKeys` and `printText`. Really, it's a good practice not to overload `main`.
+
+Firstly, we initialize screen by switching to 80x25 VGA text mode and hiding cursor. Then we call `initKeys`, where we will initiaizate keystrokes handler.
+
+Secondly, we call `printText', which prints "Hello World!". 
