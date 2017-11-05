@@ -68,4 +68,6 @@ There are two user-defined functions: `initKeys` and `printText`. Really, it's a
 
 Firstly, we initialize screen by switching to 80x25 VGA text mode and hiding cursor. Then we call `initKeys`, where we will initiaizate keystrokes handler.
 
-Secondly, we call `printText', which prints "Hello World!". 
+Secondly, we call `printText', which prints "Hello World!".
+
+Then begins the main loop. Here we should check keystrokes by calling `tgbl_keyboardHandler` and do any other routines that should be done in runtime. Also we force our program to sleep a bit before next loop iteration by adding `tgblm_sleep 10` before `jmp .mainLoop`. `hlt` finishes the main code.
