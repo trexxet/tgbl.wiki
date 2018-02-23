@@ -100,3 +100,32 @@ tgblm_endSector 1, main ; End sector
 `tgblm_addConstString` allocates the text string under the given lable name and creates a `name_len` constant equal to string length. In `tgblm_printString` it is used to print string in the middle of screen using constants `scrHMid` and `scrWMid`. 
 
 Sector finishes with `tgblm_endSector`. This macro calculates how much bytes the number of sectors starting at the given label will contain and fills unused space with zeroes. 
+
+### ~~Blade~~ Build runner
+
+Now you can save, build and run code. You can use Makefile, e.g.
+```make
+ASM = nasm -f bin -i "../lib/"
+SRC = helloworld
+
+%.bin : %.asm
+	$(ASM) $< -o $@
+	dd if=/dev/zero of=$(SRC).img count=1008 bs=512
+	dd if=$@ of=$(SRC).img conv=notrunc
+
+all: $(SRC).bin
+
+run: all
+	qemu-system-i386 -s -m 32 -drive format=raw,file=$(SRC).bin
+
+debug-bochs: all
+	bochs -qf bochsrc-debug
+
+clean:
+	rm -f *.bin *.img
+```
+
+If you have everything correct, then you will see this:
+![](https://i.imgur.com/HzByku1.png)
+
+After that, you can study examples and write your own programs. Best luck!
