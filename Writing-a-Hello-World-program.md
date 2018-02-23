@@ -71,3 +71,32 @@ Firstly, we initialize screen by switching to 80x25 VGA text mode and hiding cur
 Secondly, we call `printText', which prints "Hello World!".
 
 Then begins the main loop. Here we should check keystrokes by calling `tgbl_keyboardHandler` and do any other routines that should be done in runtime. Also we force our program to sleep a bit before next loop iteration by adding `tgblm_sleep 10` before `jmp .mainLoop`. `hlt` finishes the main code.
+
+Let's write keyboard handling:
+```nasm
+initKeys:
+    call tgbl_clearKeyHandlersTable        ; Clear keystrokes handlers table
+    tgblm_initKey KEY_ESC, ESC_key_handler ; Bind ESC_key_handler function to Escape key
+    ret
+
+ESC_key_handler:
+    call tgbl_shutdown ; Shutdown computer
+    ret ; Not necessary due to shutdowning
+```
+
+Keystrokes handlers table memory area may contain garbage after startup, so we clear it before use. Then we assign `ESC_key_handler` function to Escape key. `tgbl_keyboardHandler` will call this function on pressing Escape. In `ESC_key_handler` we call only `tgbl_shutdown`, which literally shutdowns computer.
+
+Now let's write the rest of our code:
+```nasm
+printText:
+    tgblm_printString sampleText, FG_LGRAY, scrHMid, scrWMid - sampleText_len / 2 ; Print string at the screen middle
+    ret
+
+tgblm_addConstString sampleText, "Hello world!" ; Allocate string
+
+tgblm_endSector 1, main ; End sector
+```
+
+`tgblm_addConstString` allocates the text string under the given lable name and creates a `name_len` constant equal to string length. In `tgblm_printString` it is used to print string in the middle of screen using constants `scrHMid` and `scrWMid`. 
+
+Sector finishes with `tgblm_endSector`. This macro calculates how much bytes the number of sectors starting at the given label will contain and fills unused space with zeroes. 
